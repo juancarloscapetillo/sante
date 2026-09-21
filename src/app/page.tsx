@@ -52,6 +52,7 @@ const MODELOS = [
     banos: "1.5 baños",
     m2: "55 m²",
     descripcion: "Sala-comedor, cocina, clóset-vestidor y área de lavado. Planta baja con alberca y jardín.",
+    planta: "/plantas/modelo-a.jpg",
   },
   {
     nombre: "Modelo B",
@@ -60,6 +61,7 @@ const MODELOS = [
     banos: "2 baños",
     m2: "66 m²",
     descripcion: "Sala-comedor, cocina, clóset-vestidor y área de lavado. Planta baja con alberca y jardín.",
+    planta: "/plantas/modelo-b.jpg",
   },
   {
     nombre: "Modelo C",
@@ -68,6 +70,7 @@ const MODELOS = [
     banos: "2 baños",
     m2: "66 m²",
     descripcion: "Sala-comedor, cocina, clóset-vestidor y área de lavado. Planta baja con alberca y jardín.",
+    planta: "/plantas/modelo-c.jpg",
   },
   {
     nombre: "Modelo D",
@@ -76,6 +79,7 @@ const MODELOS = [
     banos: "2.5 baños",
     m2: "81 m²",
     descripcion: "Sala-comedor, cocina, clóset y área de lavado. Planta baja con alberca y jardín.",
+    planta: "/plantas/modelo-d.jpg",
   },
   {
     nombre: "Modelo E",
@@ -84,6 +88,7 @@ const MODELOS = [
     banos: "2.5 baños",
     m2: "82 m²",
     descripcion: "Sala-comedor, cocina, clóset-vestidor y área de lavado. Planta baja con alberca y jardín.",
+    planta: "/plantas/modelo-e.jpg",
   },
 ];
 
@@ -293,23 +298,33 @@ export default function SantePage() {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {MODELOS.map((m) => (
-              <div key={m.nombre} className="bg-white rounded-xl2 overflow-hidden flex flex-col p-6">
-                <h3 className="text-lg font-serif font-semibold text-sante-ink">{m.nombre}</h3>
-                <span className="text-xs text-sante-terracottaDark font-semibold uppercase tracking-wide mt-1">
-                  {m.unidades}
-                </span>
-                <div className="flex flex-col gap-2 mt-4 text-sm text-gray-500">
-                  <span className="flex items-center gap-1.5">
-                    <Bed size={15} /> {m.recamaras}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Bath size={15} /> {m.banos}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Ruler size={15} /> {m.m2}
-                  </span>
+              <div key={m.nombre} className="bg-white rounded-xl2 overflow-hidden flex flex-col">
+                <div className="relative aspect-square bg-sante-cream">
+                  <Image
+                    src={m.planta}
+                    alt={`Planta arquitectónica del ${m.nombre}`}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
-                <p className="text-sm text-gray-600 mt-4 leading-relaxed flex-1">{m.descripcion}</p>
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-lg font-serif font-semibold text-sante-ink">{m.nombre}</h3>
+                  <span className="text-xs text-sante-terracottaDark font-semibold uppercase tracking-wide mt-1">
+                    {m.unidades}
+                  </span>
+                  <div className="flex flex-col gap-2 mt-4 text-sm text-gray-500">
+                    <span className="flex items-center gap-1.5">
+                      <Bed size={15} /> {m.recamaras}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Bath size={15} /> {m.banos}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Ruler size={15} /> {m.m2}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-600 mt-4 leading-relaxed flex-1">{m.descripcion}</p>
+                </div>
               </div>
             ))}
           </div>
